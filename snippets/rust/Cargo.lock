@@ -109,9 +109,9 @@ checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
 
 [[package]]
 name = "blazing-agents"
-version = "0.14.0"
+version = "0.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "859a98d6c8c3261942ed53d3fa1d6fc0652ad8a38a73ffc6d7403d2f8bb952ab"
+checksum = "4b0ada212219add5492a266a961edf3b43a687bb6ede3da42fc122b7322d07e7"
 dependencies = [
  "bytes",
  "futures-core",

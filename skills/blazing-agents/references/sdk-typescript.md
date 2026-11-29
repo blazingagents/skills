@@ -268,10 +268,10 @@ means the result is `{ data, nextCursor }` (see [Pagination](#pagination)).
 
 | Method | HTTP | Returns |
 | --- | --- | --- |
-| `chat(input)` | `POST /v1/agents/{agentId}/sessions[/{sessionId}]` | `ChatResult` |
-| `continueChat(input)` | `POST /v1/agents/{agentId}/sessions/{sessionId}/tool-approvals/continue` | `ChatResult`. Takes `decisions` covering every approval in the round and streams the continuing Turn. |
-| `completion(input)` | `POST /v1/agents/{agentId}/generation` | `CompletionResult` |
-| `object(input)` | `POST /v1/agents/{agentId}/generation` | `ObjectResult` |
+| `chat(input)` | `POST /v1/turns/agents/{agentId}/sessions[/{sessionId}]` | `ChatResult` |
+| `continueChat(input)` | `POST /v1/turns/agents/{agentId}/sessions/{sessionId}/tool-approvals/continue` | `ChatResult`. Takes `decisions` covering every approval in the round and streams the continuing Turn. |
+| `completion(input)` | `POST /v1/turns/agents/{agentId}/generation` | `CompletionResult` |
+| `object(input)` | `POST /v1/turns/agents/{agentId}/generation` | `ObjectResult` |
 | `agent({ agentId })` | none | `{ skills }` |
 | `withOptions({ clientRequestId })` | none | `BlazingAgents` |
 | `forUser(userId)` | none | `UserClient` for one authenticated user. |
