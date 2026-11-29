@@ -28,7 +28,12 @@ applies immediately and keeps the current period's spend.
 Render `period.spentUsd`, `period.availableUsd`, and `nextResetAt` as separate
 values, and label the amount as an estimated model-token allowance, not an
 invoice total. Each running Turn may finish one model request past the limit,
-so `spentUsd` can end slightly above `amountUsd`. While a limit applies, a model
+so `spentUsd` can end above `amountUsd`. Each request whose cost is unknown when
+it ends can go past the limit too: a response with no reported cost, a stopped
+stream, a failed request the provider still charged, or a cost BA could not
+record. Such a cost reaches `spentUsd` only after the Turn, once BA looks up the
+usage with the provider, and some providers never answer, so the provider can
+bill more than `spentUsd` shows. While a limit applies, a model
 with no known price is refused as `unpriced` before any request, and a response that reports no
 cost stops the Turn the same way; custom Providers and bring-your-own-key
 responses without an upstream cost hit this, so test a limit with the exact
