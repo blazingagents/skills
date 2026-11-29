@@ -98,5 +98,8 @@ const agentId = matches[0].id;
 - After saving a spending limit, report `amountUsd`, `nextResetAt`, `spentUsd`,
   and `availableUsd`. Tell the user the limit estimates model-token cost only,
   excludes BA charges, and a running Turn can finish one model request past it.
+  A request whose cost is unknown when it ends, such as a stopped stream or a
+  response with no reported cost, can also go past it, because its cost counts
+  only once its usage is looked up after the Turn.
 - On `model_spending_limit_exceeded`, report its scope, reason, and next reset.
   Never retry, raise the limit, or turn it off unless the user asks.

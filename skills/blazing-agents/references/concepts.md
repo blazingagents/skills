@@ -197,7 +197,7 @@ Not the same as: your BA bill or plan credit. Usage is what your turns consumed;
 
 ### Model spending limit
 
-An optional estimated dollar allowance for one agent or for the whole tenant that resets on a schedule you choose. BA checks it before each model request; once it is spent, chat and generation calls fail with `model_spending_limit_exceeded` (HTTP 429) and task runs end as `blocked`. It is a safety valve against runaway loops: with no limit spending is unlimited, and a turn already running may overshoot by about one request. See [model spending limits](recipes/usage-dashboards.md#model-spending-limits).
+An optional estimated dollar allowance for one agent or for the whole tenant that resets on a schedule you choose. BA checks it before each model request; once it is spent, chat and generation calls fail with `model_spending_limit_exceeded` (HTTP 429) and task runs end as `blocked`. It is a safety valve against runaway loops: with no limit spending is unlimited, and a turn already running may overshoot by one request, plus each request whose cost is unknown until its usage is looked up after the turn. See [model spending limits](recipes/usage-dashboards.md#model-spending-limits).
 
 Not the same as: your plan, usage credit, or rate limits. A spending limit is one you choose, not one BA sells you, and it counts model tokens only.
 
