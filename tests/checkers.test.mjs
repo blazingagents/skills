@@ -176,7 +176,7 @@ test("terms validation reports banned terms with location and accepts clean pros
   file(
     dir,
     "skills/example/SKILL.md",
-    "Interactive Turns share one pool (25 on Developer, 50 on Pro).",
+    "Interactive Turns share one pool (25 on Developer, 30 on Pro).",
   );
   const stalePlan = run(dir, "check-terms.mjs");
   assert.equal(stalePlan.status, 1);
